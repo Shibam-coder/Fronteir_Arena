@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource-variable/space-grotesk/index.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 1200px; height: 630px; overflow: hidden;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+        background: #f1ece1; color: #16150f; position: relative;
+      }
+      .topo { position: absolute; inset: 0; opacity: 1; }
+      .sun {
+        position: absolute; right: -80px; top: -60px;
+        width: 480px; height: 480px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #ff8a4d, #e24d1c 58%, #c23d12);
+      }
+      .sun::after {
+        content: ''; position: absolute; inset: 0; border-radius: 50%;
+        opacity: .3; mix-blend-mode: multiply;
+        background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(22,21,15,.35) 5px 6px);
+      }
+      .wrap { position: relative; z-index: 2; padding: 64px 72px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+        color: #e24d1c; display: flex; align-items: center; gap: 16px;
+      }
+      .eyebrow .line { width: 56px; height: 2px; background: rgba(226,77,28,.5); }
+      .eyebrow .muted { color: #2a2822; }
+      h1 {
+        font-family: 'Space Grotesk Variable', system-ui, sans-serif;
+        font-size: 108px; line-height: .92; font-weight: 600;
+        letter-spacing: -0.03em; margin-top: 28px;
+      }
+      h1 .dot { color: #e24d1c; }
+      .bottom { display: flex; align-items: center; justify-content: space-between; }
+      .meta { display: flex; gap: 14px; flex-wrap: wrap; }
+      .chip {
+        font-family: ui-monospace, Menlo, monospace; font-size: 15px;
+        letter-spacing: .14em; text-transform: uppercase; color: #2a2822;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #e24d1c; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .mark {
+        width: 56px; height: 56px; border-radius: 12px; background: #16150f;
+        display: flex; align-items: center; justify-content: center;
+        color: #f1ece1; font-weight: 700; font-size: 26px; position: relative;
+      }
+      .mark i { position: absolute; top: 8px; right: 8px; width: 12px; height: 12px; border-radius: 50%; background: #e24d1c; }
+      .brand span { font-family: 'Space Grotesk Variable', system-ui, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .04em; }
+      .brand small { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: rgba(22,21,15,.5); letter-spacing: .1em; margin-top: 3px; }
+      .grain { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); }
+    </style>
+  </head>
+  <body>
+    <svg class="topo" width="1200" height="630" viewBox="0 0 1200 630" preserveAspectRatio="none">
+      <g fill="none" stroke="#16150f" stroke-width="1.2">
+        <path d="M-40 90 C 200 40, 420 150, 640 85 S 940 30, 1240 100" opacity=".07"/>
+        <path d="M-40 170 C 200 120, 420 230, 640 165 S 940 110, 1240 180" opacity=".07"/>
+        <path d="M-40 250 C 200 200, 420 310, 640 245 S 940 190, 1240 260" opacity=".07"/>
+        <path d="M-40 330 C 200 280, 420 390, 640 325 S 940 270, 1240 340" opacity=".07"/>
+        <path d="M-40 410 C 200 360, 420 470, 640 405 S 940 350, 1240 420" opacity=".07"/>
+        <path d="M-40 490 C 200 440, 420 550, 640 485 S 940 430, 1240 500" opacity=".07"/>
+        <path d="M-40 570 C 200 520, 420 630, 640 565 S 940 510, 1240 580" opacity=".07"/>
+        <circle cx="960" cy="180" r="130" opacity=".06"/>
+        <circle cx="960" cy="180" r="175" opacity=".05"/>
+      </g>
+    </svg>
+    <div class="sun"></div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">19 · 12 · 2026 <span class="line"></span> <span class="muted">6-Hour Build Challenge</span></div>
+        <h1>BUILD<br/>BEYOND<br/>BOUNDARIES<span class="dot">.</span></h1>
+      </div>
+      <div class="bottom">
+        <div class="meta">
+          <span class="chip">Individual</span>
+          <span class="chip">Frontend-only</span>
+          <span class="chip">FAIE-evaluated</span>
+        </div>
+        <div class="brand">
+          <div class="mark">F<i></i></div>
+          <div><span>THE FRONTIER</span><small>FRONTEND ARENA</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="grain"></div>
+  </body>
+</html>
