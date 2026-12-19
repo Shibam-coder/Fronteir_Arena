@@ -14,6 +14,7 @@ const LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
   const { scrollY } = useScroll()
   const reduce = useReducedMotion()
   const bgOpacity = useTransform(scrollY, [0, 60], [0, 1])
@@ -23,6 +24,24 @@ export function Navbar() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Scroll-spy: highlight the section currently in view
+  useEffect(() => {
+    const ids = LINKS.map((l) => l.href.slice(1))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(`#${e.target.id}`)
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px' },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -35,7 +54,6 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        style={{ opacity: reduce ? 1 : undefined }}
         className={cn(
           'fixed inset-x-0 top-0 z-40 transition-shadow duration-300',
           scrolled && 'shadow-[0_1px_0_rgba(22,21,15,0.12)]',
@@ -43,7 +61,7 @@ export function Navbar() {
       >
         <motion.div
           className="absolute inset-0 bg-parchment/85 backdrop-blur-md"
-          style={{ opacity: bgOpacity }}
+          style={{ opacity: reduce ? 1 : bgOpacity }}
         />
         <nav className="container-page relative flex h-16 items-center justify-between sm:h-18">
           <a href="#top" className="group flex items-center gap-2.5">
@@ -60,7 +78,12 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative text-[13px] font-medium text-ink-soft transition-colors hover:text-ink after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-vermillion after:transition-all hover:after:w-full"
+                className={cn(
+                  'relative text-[13px] font-medium transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-vermillion after:transition-all',
+                  active === link.href
+                    ? 'text-ink after:w-full'
+                    : 'text-ink-soft hover:text-ink after:w-0 hover:after:w-full',
+                )}
               >
                 {link.label}
               </a>

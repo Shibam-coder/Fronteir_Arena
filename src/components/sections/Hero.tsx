@@ -1,4 +1,11 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useRef } from 'react'
 
@@ -12,10 +19,20 @@ export function Hero() {
   const ySun = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -140])
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, reduce ? 1 : 0.15])
 
+  // Subtle mouse parallax on the sun
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const sunX = useSpring(useTransform(mx, [-1, 1], [0, reduce ? 0 : 26]), { stiffness: 60, damping: 18 })
+
   return (
     <section
       ref={ref}
       id="top"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        mx.set(((e.clientX - r.left) / r.width) * 2 - 1)
+        my.set(((e.clientY - r.top) / r.height) * 2 - 1)
+      }}
       className="grain relative flex min-h-dvh flex-col justify-between overflow-hidden pt-24 sm:pt-28"
     >
       {/* Topographic contours */}
@@ -48,7 +65,7 @@ export function Hero() {
       {/* Sun disc */}
       <motion.div
         aria-hidden
-        style={{ y: ySun, opacity: fade }}
+        style={{ y: ySun, x: sunX, opacity: fade }}
         className="pointer-events-none absolute top-[14%] right-[-8%] aspect-square w-[52vw] max-w-[560px] rounded-full bg-[radial-gradient(circle_at_35%_35%,#ff8a4d,#e24d1c_58%,#c23d12)] opacity-90 sm:top-[10%] sm:right-[4%]"
       >
         <div className="absolute inset-0 rounded-full mix-blend-multiply opacity-30 [background:repeating-linear-gradient(0deg,transparent_0_5px,rgba(22,21,15,0.35)_5px_6px)]" />
