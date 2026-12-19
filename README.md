@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# The Frontier — Build Beyond Boundaries
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Submission for **The Frontier | Frontend Arena** — a 6-hour individual frontend development challenge organized by Frontend Arena and hosted on Unstop.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**URL:** _(filled in after deployment)_
 
-## React Compiler
+## 📋 Problem Statement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+_(The official problem statement is distributed at kickoff via the event's WhatsApp group. This section documents how the build addresses it.)_
 
-## Expanding the Oxlint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- _(to be completed)_
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 🛠 Tech Stack
+
+| Layer      | Technology                                        |
+| ---------- | ------------------------------------------------- |
+| Framework  | React 19 + TypeScript (Vite 8)                    |
+| Styling    | Tailwind CSS v4 (CSS-first config)                |
+| Animation  | Framer Motion                                     |
+| Icons      | Lucide React                                      |
+| Linting    | OxLint                                            |
+| Deployment | Vercel                                            |
+
+## 🏗 Architecture
+
+```
+src/
+├── components/ui/    # Reusable design-system components
+├── hooks/            # Custom React hooks
+├── lib/              # Utilities (class merging, helpers)
+├── App.tsx           # Root composition
+└── index.css         # Design tokens & global styles
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🎨 Design System
+
+- **Typography:** Inter Variable (body) + Space Grotesk Variable (display)
+- **Motion:** Framer Motion with `prefers-reduced-motion` support
+- **Accessibility:** Keyboard focus states, semantic landmarks, WCAG-conscious contrast
+
+## 📦 Local Development
+
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # production build
+npm run lint     # lint
+```
+
+## 📜 Rules Compliance (Frontend Arena)
+
+- ✅ Individual participation — built solo
+- ✅ Frontend-only application (no backend / databases)
+- ✅ Based on the official problem statement
+- ✅ Responsive across devices
+- ✅ AI-assisted development disclosed (built with an AI coding agent)
+
+---
+
+**Event:** The Frontier — Build Beyond Boundaries · **Organizer:** Frontend Arena · **Evaluation:** FAIE

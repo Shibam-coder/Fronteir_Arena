@@ -4,10 +4,19 @@
   /* Typography */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
 
-  /* Base radius */
+  /* Expedition palette: parchment, ink, vermillion */
+  --color-parchment: #f1ece1;
+  --color-parchment-deep: #e7e0d1;
+  --color-ink: #16150f;
+  --color-ink-soft: #2a2822;
+  --color-vermillion: #e24d1c;
+  --color-vermillion-deep: #c23d12;
+  --color-moss: #3f5040;
+
   --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
+  --radius-2xl: 1.5rem;
 }
 
 html {
@@ -16,12 +25,12 @@ html {
 }
 
 body {
-  @apply bg-neutral-50 text-neutral-900 font-sans antialiased;
+  @apply bg-parchment text-ink font-sans antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  @apply bg-neutral-900 text-neutral-50;
+  @apply bg-vermillion text-parchment;
 }
 
 /* Reusable helpers ------------------------------------------------------- */
@@ -30,30 +39,30 @@ body {
   @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
 }
 
-/* Subtle noise overlay for depth (used on hero surfaces) */
-@utility grain {
-  position: relative;
+@utility eyebrow {
+  @apply font-mono text-[11px] font-medium tracking-[0.22em] uppercase;
 }
 
+/* Paper grain overlay */
 .grain::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
-/* Custom scrollbar (webkit) */
+/* Custom scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--color-neutral-400) 60%, transparent)
+  scrollbar-color: color-mix(in oklab, var(--color-ink) 35%, transparent)
     transparent;
 }
 
-/* Focus visibility for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--color-neutral-900);
+  outline: 2px solid var(--color-vermillion);
   outline-offset: 3px;
   border-radius: 4px;
 }
