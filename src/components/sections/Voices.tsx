@@ -39,12 +39,12 @@ export function Voices() {
       </div>
       <Reveal>
         <div className="flex flex-col gap-4">
-          <Marquee speed={36}>
+          <Marquee speed={36} fadeFrom="from-parchment/85">
             {VOICES.map((v) => (
               <VoiceCard key={v.name} {...v} />
             ))}
           </Marquee>
-          <Marquee speed={30} reverse>
+          <Marquee speed={30} reverse fadeFrom="from-parchment/85">
             {[...VOICES].reverse().map((v) => (
               <VoiceCard key={v.name} {...v} />
             ))}

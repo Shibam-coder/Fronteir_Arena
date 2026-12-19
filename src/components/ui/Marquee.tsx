@@ -6,10 +6,18 @@ interface MarqueeProps {
   speed?: number
   className?: string
   reverse?: boolean
+  /** Static Tailwind `from-*` class for the edge fade (must be a literal for CSS extraction) */
+  fadeFrom?: string
 }
 
 /** Infinite horizontal marquee. Duplicates content for a seamless loop. */
-export function Marquee({ children, speed = 28, className, reverse }: MarqueeProps) {
+export function Marquee({
+  children,
+  speed = 28,
+  className,
+  reverse,
+  fadeFrom = 'from-white/85',
+}: MarqueeProps) {
   const reduce = useReducedMotion()
   const [width, setWidth] = useState(0)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -49,8 +57,12 @@ export function Marquee({ children, speed = 28, className, reverse }: MarqueePro
         </div>
       </motion.div>
       {/* edge fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent to-transparent [background:linear-gradient(to_right,var(--tw-gradient-stops))] from-white/80" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-transparent to-transparent [background:linear-gradient(to_left,var(--tw-gradient-stops))] from-white/80" />
+      <div
+        className={`pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r to-transparent ${fadeFrom}`}
+      />
+      <div
+        className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l to-transparent ${fadeFrom}`}
+      />
     </div>
   )
 }

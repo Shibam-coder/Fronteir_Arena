@@ -47,7 +47,7 @@ export function Footer() {
 
       {/* Marquee */}
       <div className="border-b border-ink/12 py-5">
-        <Marquee speed={42} className="text-ink/70">
+        <Marquee speed={42} className="text-ink/70" fadeFrom="from-parchment-deep/85">
           {MARQUEE_ITEMS.map((item) => (
             <span key={item} className="flex items-center gap-10 font-display text-sm font-semibold tracking-[0.14em] whitespace-nowrap">
               {item}
